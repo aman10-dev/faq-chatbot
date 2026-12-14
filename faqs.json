@@ -1,0 +1,7 @@
+[
+ {"q":"What are your business hours?","a":"We are open Monday to Saturday, 9 AM to 6 PM.","more":"We are closed on Sundays and public holidays."},
+ {"q":"How do I reset my password?","a":"Click 'Forgot password' on the login page and follow the email link.","more":"Check your spam folder if the email does not arrive within 5 minutes."},
+ {"q":"What is your refund policy?","a":"You can request a refund within 7 days of purchase.","more":"Refunds reach your original payment method in 5 to 7 working days."},
+ {"q":"How can I contact support?","a":"Email support@example.com.","more":"We usually reply within one working day."},
+ {"q":"How do I track my order?","a":"Open 'My Orders' and select the order to see its status.","more":"A tracking link is also emailed when the order ships."}
+]

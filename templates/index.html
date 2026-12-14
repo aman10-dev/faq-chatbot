@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help desk chat</title>
+<style>
+body{margin:0 auto;max-width:600px;height:100dvh;display:flex;flex-direction:column;font:16px system-ui,sans-serif;background:#eef3f1;color:#14302a}
+h1{font-size:1.2rem;margin:0;padding:16px;background:#14584a;color:#fff}
+#log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+p{margin:0;padding:10px 14px;border-radius:16px;max-width:80%;background:#fff}
+p.me{align-self:flex-end;background:#cdebdc}
+form{display:flex;gap:8px;padding:12px}
+input{flex:1;min-width:0}input,button{font:inherit;padding:10px;border:1px solid #14584a;border-radius:8px}
+button{background:#14584a;color:#fff}
+</style>
+<h1>Help desk</h1>
+<div id="log" aria-live="polite"><p>Hi! How can I help?</p></div>
+<form><input id="msg" aria-label="Your message" placeholder="Ask a question" maxlength="500" autocomplete="off" required><button>Send</button></form>
+<script>
+const log=document.getElementById('log'),msg=document.getElementById('msg');
+function add(text,who){const p=document.createElement('p');p.textContent=text;p.className=who;log.append(p);log.scrollTop=log.scrollHeight}
+document.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();const text=msg.value.trim();if(!text)return;
+  add(text,'me');msg.value='';
+  try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    const d=await r.json();add(d.reply||d.error,'bot')}
+  catch{add('Could not reach the server. Try again.','bot')}
+};
+</script>
